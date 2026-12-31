@@ -1,0 +1,13 @@
+# Wolfff 新用户模板，兼容输入设置面板的初始值
+patch:
+  schema_list:
+    - schema: rime_ice
+  "menu/page_size": 9
+  "switcher/fold_options": false
+  "ascii_composer/switch_key/Shift_L": commit_code
+  "ascii_composer/switch_key/Shift_R": commit_code
+  "key_binder/bindings/+":
+    - { when: always, toggle: full_shape, accept: Control+Shift+5 }
+    - { when: always, toggle: full_shape, accept: Control+Shift+percent }
+  "punctuator/half_shape/<": "<>"
+  "punctuator/half_shape/>": ">"

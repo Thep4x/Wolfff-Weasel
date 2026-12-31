@@ -1,0 +1,43 @@
+# 仓库根目录也可能是正在使用的 Rime 用户目录。默认忽略所有数据和构建产物。
+*
+
+!/.gitignore
+!/.gitattributes
+!/README.md
+
+# 仅跟踪 Wolfff 程序和开发工具
+!/tools/
+!tools/RimeBar.ico
+!tools/RimeBar.manifest
+!tools/build.ps1
+!tools/src/
+!tools/tests/
+!tools/tests/PhraseTests.cs
+!tools/src/*.cs
+!tools/src/PageControls.xaml
+
+# 首次安装的通用模板，程序运行时不会读写此处
+!tools/templates/
+!tools/templates/default.custom.yaml
+!tools/templates/rime_ice.custom.yaml
+!tools/templates/weasel.custom.yaml
+!tools/templates/my_phrases.txt
+!tools/templates/lua/
+!tools/templates/lua/custom_punct.lua
+!tools/templates/lua/phrase_pos.lua
+!tools/templates/opencc/
+!tools/templates/opencc/kaomoji.json
+!tools/templates/opencc/kaomoji.txt
+
+!/LICENSE
+!/NOTICE.md
+!/CHANGELOG.md
+!/SECURITY.md
+!/CONTRIBUTING.md
+!/docs/
+!/docs/phrases.png
+!/docs/usage.md
+!/tools/setup.ps1
+!/.github/
+!/.github/workflows/
+!/.github/workflows/windows.yml

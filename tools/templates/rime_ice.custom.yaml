@@ -1,0 +1,28 @@
+# Wolfff 新用户模板，适用于雾凇拼音 full
+patch:
+  "engine/processors/@before 1": lua_processor@*custom_punct
+  "engine/translators/@before last": table_translator@my_phrases
+  my_phrases:
+    dictionary: ""
+    user_dict: my_phrases
+    db_class: stabledb
+    enable_completion: false
+    enable_sentence: false
+    initial_quality: 100
+
+  "switches/@next":
+    name: kaomoji
+    states: [ 颜关, 颜文字 ]
+    abbrev: [ 颜关, 颜 ]
+    reset: 1
+
+  # 在雾凇的 Emoji 滤镜之后、简繁转换之前加入颜文字联想
+  "engine/filters/@before 8": simplifier@kaomoji
+  # 支持按快捷词指定候选位置（如第 2、3 位，保留前面位置给拼音默认候选）
+  "engine/filters/@after last": lua_filter@*phrase_pos
+  kaomoji:
+    option_name: kaomoji
+    opencc_config: kaomoji.json
+    tips: none
+    tags: [ abc ]
+    inherit_comment: false

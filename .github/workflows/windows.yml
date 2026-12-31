@@ -1,0 +1,33 @@
+name: Windows build and tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test isolated settings
+        run: .\tools\build.ps1 -Test
+      - name: Compile Wolfff
+        run: .\tools\build.ps1
+      - name: Check template installation
+        run: |
+          $dir = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'test-rime')
+          Set-Content "$dir\rime_ice.schema.yaml" 'schema: {}'
+          Set-Content "$dir\my_phrases.txt" 'keep'
+          .\tools\setup.ps1 -UserDir $dir.FullName
+          if (Test-Path "$dir\lua") { throw 'Preview wrote files' }
+          .\tools\setup.ps1 -UserDir $dir.FullName -Apply
+          if ((Get-Content "$dir\my_phrases.txt") -ne 'keep') { throw 'Overwrote phrases' }
+          if (!(Test-Path "$dir\lua\phrase_pos.lua")) { throw 'Missing Lua script' }

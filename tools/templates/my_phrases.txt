@@ -1,0 +1,6 @@
+# Rime table
+# coding: utf-8
+#@/db_name	my_phrases.txt
+#@/db_type	tabledb
+#
+# 上屏内容、触发编码和权重用 Tab 分隔

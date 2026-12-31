@@ -1,0 +1,150 @@
+# Wolfff 初始外观。请在用户目录的 weasel.custom.yaml 中修改个人设置。
+patch:
+  # 关闭状态切换气泡提示
+  show_notifications: false
+
+  # 各窗口独立记忆中英文状态（最轻量）
+  global_ascii: false
+
+  # 候选窗样式与布局（行内预编辑 + 简约干净样式）
+  "style/color_scheme": wolfff_win98
+  "style/horizontal": true
+  "style/inline_preedit": true
+  "style/preedit_type": composition
+  "style/label_format": "%s"
+  "style/mark_text": ""
+
+  # 微软拼音同款 Windows 11 系统界面字体（Segoe UI Variable + 微软雅黑 UI + Emoji 回退）
+  "style/font_face": "Segoe UI Emoji:23:23, Segoe UI Emoji:2a:2a, Segoe UI Emoji:30:39, Segoe UI Emoji:fe0f:fe0f, Segoe UI Emoji:20e3:20e3, Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI Emoji, Segoe UI Symbol"
+  "style/label_font_face": "Segoe UI Variable Text, Microsoft YaHei UI"
+  "style/comment_font_face": "Segoe UI Variable Text, Microsoft YaHei UI"
+
+  # 字号：原初始 14pt 调大 1pt -> 15pt（序号 14pt、注释 13pt 层次自然）
+  "style/font_point": 15
+  "style/label_font_point": 14
+  "style/comment_font_point": 13
+
+  # 简约圆角与微软输入法风格舒展间距
+  "style/layout/border_width": 1
+  "style/layout/corner_radius": 8
+  "style/layout/round_corner": 6
+  "style/layout/margin_x": 12
+  "style/layout/margin_y": 8
+  "style/layout/candidate_spacing": 26
+  "style/layout/hilite_spacing": 8
+  "style/layout/hilite_padding_x": 9
+  "style/layout/hilite_padding_y": 5
+  "style/layout/shadow_radius": 5
+  "style/layout/shadow_offset_x": 0
+  "style/layout/shadow_offset_y": 3
+
+  # 自定义皮肤（可由 Wolfff「外观皮肤」页导入 / 导出 / 切换）
+  "preset_color_schemes/wolfff_win98":
+    name: "Windows 98"
+    author: "Wolfff"
+    color_format: rgba
+    back_color: 0xEFEFEF
+    border_color: 0x797979
+    shadow_color: 0x20204022
+    text_color: 0x181820
+    hilited_text_color: 0xFFFFFF
+    hilited_back_color: 0x000080
+    prevpage_color: 0x484858
+    nextpage_color: 0x484858
+    candidate_text_color: 0x181820
+    label_color: 0x484858
+    comment_text_color: 0x484858
+    hilited_candidate_back_color: 0x000080
+    hilited_candidate_border_color: 0x000060
+    hilited_candidate_text_color: 0xFFFFFF
+    hilited_label_color: 0xBFEAFF
+    hilited_comment_text_color: 0xBFEAFF
+    hilited_mark_color: 0xBFEAFF
+
+  "preset_color_schemes/wolfff_choco":
+    name: "像素巧克力"
+    author: "Wolfff"
+    color_format: rgba
+    back_color: 0xFFF1D6
+    border_color: 0xA66A48
+    shadow_color: 0x46251B26
+    text_color: 0x49291F
+    hilited_text_color: 0xFFF3D2
+    hilited_back_color: 0x643222
+    prevpage_color: 0x80503B
+    nextpage_color: 0x80503B
+    candidate_text_color: 0x49291F
+    label_color: 0x80503B
+    comment_text_color: 0x80503B
+    hilited_candidate_back_color: 0x643222
+    hilited_candidate_border_color: 0x482518
+    hilited_candidate_text_color: 0xFFF3D2
+    hilited_label_color: 0xFFCE78
+    hilited_comment_text_color: 0xFFCE78
+    hilited_mark_color: 0xFFCE78
+
+  "preset_color_schemes/wolfff_lavender":
+    name: "浅蓝紫"
+    author: "Wolfff"
+    color_format: rgba
+    back_color: 0xF9FAFF
+    border_color: 0xC6CBE8
+    shadow_color: 0x39438419
+    text_color: 0x303450
+    hilited_text_color: 0x252D68
+    hilited_back_color: 0xE2E6FF
+    prevpage_color: 0x606684
+    nextpage_color: 0x606684
+    candidate_text_color: 0x303450
+    label_color: 0x606684
+    comment_text_color: 0x606684
+    hilited_candidate_back_color: 0xE2E6FF
+    hilited_candidate_border_color: 0xB6BFF6
+    hilited_candidate_text_color: 0x252D68
+    hilited_label_color: 0x434EAD
+    hilited_comment_text_color: 0x434EAD
+    hilited_mark_color: 0x434EAD
+
+  "preset_color_schemes/wolfff_taro":
+    name: "芋泥万圣节"
+    author: "Wolfff"
+    color_format: rgba
+    back_color: 0xFBF6FF
+    border_color: 0xC4ABDA
+    shadow_color: 0x45275F23
+    text_color: 0x39264F
+    hilited_text_color: 0xFFF6E8
+    hilited_back_color: 0x563475
+    prevpage_color: 0x705482
+    nextpage_color: 0x705482
+    candidate_text_color: 0x39264F
+    label_color: 0x705482
+    comment_text_color: 0x705482
+    hilited_candidate_back_color: 0x563475
+    hilited_candidate_border_color: 0x45275F
+    hilited_candidate_text_color: 0xFFF6E8
+    hilited_label_color: 0xFFC47D
+    hilited_comment_text_color: 0xFFC47D
+    hilited_mark_color: 0xFFC47D
+
+  "preset_color_schemes/wolfff_summer_ascii":
+    name: "夏日 ASCII"
+    author: "Wolfff"
+    color_format: rgba
+    back_color: 0xF2FFFB
+    border_color: 0x70B7AF
+    shadow_color: 0x073E451C
+    text_color: 0x103E44
+    hilited_text_color: 0xF2FFFC
+    hilited_back_color: 0x075760
+    prevpage_color: 0x376A6E
+    nextpage_color: 0x376A6E
+    candidate_text_color: 0x103E44
+    label_color: 0x376A6E
+    comment_text_color: 0x376A6E
+    hilited_candidate_back_color: 0x075760
+    hilited_candidate_border_color: 0x064851
+    hilited_candidate_text_color: 0xF2FFFC
+    hilited_label_color: 0xFFDA78
+    hilited_comment_text_color: 0xFFDA78
+    hilited_mark_color: 0xFFDA78
