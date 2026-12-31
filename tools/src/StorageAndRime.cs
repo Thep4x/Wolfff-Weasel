@@ -692,32 +692,49 @@ namespace RimeBar
 
         // Explorer owns the shortcut, so it also works when no Wolfff process is running.
         // Use Ctrl+Alt+Shift+W instead of Ctrl+Alt+W to avoid colliding with WeChat's default global hotkey.
-        internal const string ManagerShortcutHotkey = "CTRL+ALT+SHIFT+W";
+        // WScript.Shell can lose Chinese filenames on non-Chinese Windows.
+        [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+        internal class ShellLink { }
+
+        [ComImport, Guid("000214F9-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        internal interface IShellLinkW
+        {
+            void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder path, int size, IntPtr data, uint flags);
+            void GetIDList(out IntPtr list);
+            void SetIDList(IntPtr list);
+            void GetDescription([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder text, int size);
+            void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string text);
+            void GetWorkingDirectory([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder path, int size);
+            void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string path);
+            void GetArguments([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder args, int size);
+            void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string args);
+            void GetHotkey(out ushort key);
+            void SetHotkey(ushort key);
+            void GetShowCmd(out int cmd);
+            void SetShowCmd(int cmd);
+            void GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder path, int size, out int index);
+            void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string path, int index);
+            void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string path, uint reserved);
+            void Resolve(IntPtr window, uint flags);
+            void SetPath([MarshalAs(UnmanagedType.LPWStr)] string path);
+        }
 
         internal static void WriteManagerShortcut(string path)
         {
-            object shellObj = null;
-            object linkObj = null;
+            var link = (IShellLinkW)new ShellLink();
             try
             {
-                shellObj = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell", true));
-                dynamic shell = shellObj;
-                linkObj = shell.CreateShortcut(path);
-                dynamic link = linkObj;
                 string exe = Assembly.GetExecutingAssembly().Location;
                 if (string.IsNullOrEmpty(exe)) exe = Process.GetCurrentProcess().MainModule.FileName;
-                link.TargetPath = exe;
-                link.Arguments = "--manager";
-                link.WorkingDirectory = Path.GetDirectoryName(exe);
-                link.Hotkey = ManagerShortcutHotkey;
-                link.Save();
+                link.SetPath(exe);
+                link.SetArguments("--manager");
+                link.SetWorkingDirectory(Path.GetDirectoryName(exe));
+                const ushort modifiers = 1 | 2 | 4; // Shift, Ctrl, Alt
+                link.SetHotkey((ushort)((modifiers << 8) | 'W'));
+                ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Save(path, true);
                 if (!File.Exists(path)) throw new IOException("未能写入开始菜单快捷方式。");
             }
-            finally
-            {
-                if (linkObj != null && Marshal.IsComObject(linkObj)) Marshal.FinalReleaseComObject(linkObj);
-                if (shellObj != null && Marshal.IsComObject(shellObj)) Marshal.FinalReleaseComObject(shellObj);
-            }
+            finally { Marshal.FinalReleaseComObject(link); }
         }
 
         internal static void PreparePhrasePosLua(string userDir, Action<ConfigFile, string> add)

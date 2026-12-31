@@ -80,22 +80,20 @@ namespace RimeBar
             string lnk = Path.Combine(folder, "Wolfff 设置.lnk");
             RimePaths.WriteManagerShortcut(lnk);
             Check(File.Exists(lnk), "shortcut created");
-            object shellObj = null, linkObj = null;
+            var link = (RimePaths.IShellLinkW)new RimePaths.ShellLink();
             try
             {
-                shellObj = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell", true));
-                dynamic shell = shellObj;
-                linkObj = shell.CreateShortcut(lnk);
-                dynamic link = linkObj;
-                Check(string.Equals((string)link.TargetPath, Assembly.GetExecutingAssembly().Location, StringComparison.OrdinalIgnoreCase), "shortcut target");
-                Check((string)link.Arguments == "--manager", "shortcut args");
-                Check(string.Equals((string)link.Hotkey, "Alt+Ctrl+Shift+W", StringComparison.OrdinalIgnoreCase), "shortcut hotkey");
+                ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Load(lnk, 0);
+                var value = new System.Text.StringBuilder(1024);
+                link.GetPath(value, value.Capacity, IntPtr.Zero, 0);
+                Check(string.Equals(value.ToString(), Assembly.GetExecutingAssembly().Location, StringComparison.OrdinalIgnoreCase), "shortcut target");
+                link.GetArguments(value, value.Capacity);
+                Check(value.ToString() == "--manager", "shortcut args");
+                ushort key;
+                link.GetHotkey(out key);
+                Check(key == 0x0757, "shortcut hotkey");
             }
-            finally
-            {
-                if (linkObj != null && Marshal.IsComObject(linkObj)) Marshal.FinalReleaseComObject(linkObj);
-                if (shellObj != null && Marshal.IsComObject(shellObj)) Marshal.FinalReleaseComObject(shellObj);
-            }
+            finally { Marshal.FinalReleaseComObject(link); }
         }
 
         private static void TestYamlHotkeys(string folder)
